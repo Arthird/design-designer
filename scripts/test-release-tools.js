@@ -131,9 +131,37 @@ async function testCommitRules() {
   assert.equal(highest, 'minor');
 }
 
+async function testReleaseNotesFormat() {
+  const { CommitParser } = await import('conventional-commits-parser');
+  const { writeChangelogString } = await import('conventional-changelog-writer');
+  const loadConfig = (await import(path.join(ROOT, 'node_modules/@semantic-release/release-notes-generator/lib/load-changelog-config.js'))).default;
+  const config = JSON.parse(fs.readFileSync(path.join(ROOT, '.releaserc.json'), 'utf8'));
+  const plugin = config.plugins.find((entry) => Array.isArray(entry) && entry[0] === '@semantic-release/release-notes-generator');
+  const loaded = await loadConfig(plugin[1], { cwd: ROOT });
+  const parser = new CommitParser(loaded.parserOpts);
+  const commit = parser.parse('feat(demo): add pocket notes design system');
+  const notes = await writeChangelogString(
+    [{ ...commit, hash: '0123456789abcdef', date: '2026-11-29' }],
+    {
+      version: '1.1.0',
+      host: 'https://github.com',
+      owner: 'Arthird',
+      repository: 'design-designer',
+      previousTag: 'v1.0.0',
+      currentTag: 'v1.1.0',
+      linkCompare: true,
+      linkReferences: true,
+    },
+    loaded.writerOpts,
+  );
+  assert.match(notes, /\*\*demo:\*\* add pocket notes design system/);
+  assert.doesNotMatch(notes, /feat\(demo\): feat\(demo\):/);
+}
+
 async function main() {
   await testVersionFiles();
   await testCommitRules();
+  await testReleaseNotesFormat();
   process.stdout.write('Release tooling tests passed.\n');
 }
 

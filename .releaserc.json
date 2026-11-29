@@ -17,12 +17,7 @@
     [
       "@semantic-release/release-notes-generator",
       {
-        "preset": "angular",
-        "parserOpts": {
-          "headerPattern": "^(\\w*)(?:\\((.*)\\))?(!)?: (.*)$",
-          "breakingHeaderPattern": "^(\\w*)(?:\\((.*)\\))?!: (.*)$",
-          "headerCorrespondence": ["type", "scope", "subject"]
-        }
+        "preset": "angular"
       }
     ],
     [
