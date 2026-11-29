@@ -24,7 +24,8 @@ Use disposable local copies while preparing release changes. After publication, 
 7. Run `npx skills@latest update -p -y` and verify it updates at the recorded source/ref. Separately verify that moving to a new release uses an explicit pinned installation.
 8. Extract the template from the same release tag with the documented Giget command and confirm it creates `designed-design/project-template`, not a project-named copy directly under `designed-design`.
 9. Invoke `design-designer` from the wrapper and confirm it either asks for the intended project root or selects `designed-design/project-template`; verify `design-system/` is created only below that starter, never beside it.
-10. Run `npm ci` and `npm run release:test`, then confirm the temporary release tests produce the expected `chore(release): 1.0.1 [skip ci]` commit and `v1.0.1` tag without changing the repository.
+10. Run the template validator, generator, and static audit helper from `design-system/scripts/`; confirm all succeed and regenerating CSS creates no diff.
+11. Run `npm ci` and `npm run release:test`, then confirm the temporary release tests produce the expected `chore(release): 1.0.1 [skip ci]` commit and `v1.0.1` tag without changing the repository.
 
 ## Orchestrator dependency and checkpoint checks
 

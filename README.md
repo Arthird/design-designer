@@ -55,7 +55,7 @@ cd designed-design/project-template
 Do not invoke the workflow from the parent `designed-design` wrapper or from the repository root. The generated `design-system/` directory belongs inside the selected project root; otherwise it is created outside the starter directory.
 
 ```text
-Use $design-designer to inspect this project and guide it through requirements, design rules, tokens, component specifications, platform-aware HTML/CSS/SVG visual prototypes, exceptions, audits, and project changelog.
+Use $design-designer to inspect this project and guide it through requirements, design rules, tokens, component specifications, platform-aware HTML/CSS/SVG visual prototypes, exceptions, and audits.
 ```
 
 Working skills can also be invoked directly:
@@ -103,7 +103,7 @@ To evaluate template changes, extract the desired release into a new directory a
 
 | Skill             | Responsibility                                                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `design-designer` | Orchestrates discovery, knowledge checkpoints, visual-language and rendering decisions, rules, component registry, exceptions, planning, delegation, audits, and project changelog. |
+| `design-designer` | Orchestrates discovery, knowledge checkpoints, visual-language and rendering decisions, rules, component registry, exceptions, planning, delegation, and audits. |
 | `ui-type-discovery` | Researches platform-inspired UI libraries, verifies sources, licenses, versions, runtime constraints, and writes a project rendering registry and plan when needed. |
 | `design-coder`    | Creates framework-independent static HTML/CSS/SVG visual prototypes from approved specifications and rendering decisions without application JavaScript. |
 | `design-auditor`  | Audits tokens, specifications, rendering decisions, semantics, HTML/CSS/SVG prototypes, and unverifiable claims. |
@@ -199,10 +199,11 @@ design-system/scripts/
 ├── generate-css.js
 ├── token-utils.js
 ├── contrast.js
+├── audit-design-system.js
 └── style-template.css
 ```
 
-The demo additionally contains `demo/design-system/scripts/audit-design-system.js`. That script is demonstration-only: it gathers mechanical evidence from the demo's static files and is intentionally not distributed in the project template. Expert review remains the responsibility of `design-auditor`, and the audit must not depend on the demo helper.
+The generic helper gathers mechanical evidence from static structure and generated output. The demo may keep a specialized helper for its own product-specific artifacts. Expert review remains the responsibility of `design-auditor`, and neither helper certifies accessibility or runtime behavior.
 
 From a project containing `design-system/`:
 
@@ -244,7 +245,7 @@ Before publication, also verify all skill manifests and local documentation link
 
 Repository releases use semantic versions and form the compatibility unit. Use the complete skill set from one release and obtain the project template from that same tag. `v2.1.1` was a patch release that corrected release installation guidance. `v2.1.0` introduced `ui-type-discovery` and the platform-aware HTML/CSS/SVG rendering workflow. The next release is calculated from Conventional Commits since the latest tag. Do not mix independently updated skills or combine skills and templates from different releases.
 
-See [shared/VERSIONING.md](shared/VERSIONING.md) for semantic-release behavior, release-operations instructions, and the compatibility policy. See [shared/SOURCE-FRESHNESS.md](shared/SOURCE-FRESHNESS.md) for knowledge-source review. Git tags and release notes are the package history; the repository deliberately has no root changelog.
+See [shared/VERSIONING.md](shared/VERSIONING.md) for semantic-release behavior, release-operations instructions, and the compatibility policy. See [shared/SOURCE-FRESHNESS.md](shared/SOURCE-FRESHNESS.md) for knowledge-source review. Git tags and GitHub Releases record package history.
 
 ## Scope and limitations
 
