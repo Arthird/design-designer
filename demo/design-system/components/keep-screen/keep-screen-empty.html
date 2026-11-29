@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pocket Notes empty board</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../retro-control/component.css">
+    <link rel="stylesheet" href="../search-field/component.css">
+    <link rel="stylesheet" href="../note-card/component.css">
+    <link rel="stylesheet" href="./component.css">
+  </head>
+  <body>
+    <main class="preview">
+      <h1 class="preview__header">Pocket Notes: empty board</h1>
+      <div class="preview__canvas">
+        <div class="preview__content">
+          <div class="keep-screen keep-screen--empty">
+            <div class="keep-screen__scanlines" aria-hidden="true"></div>
+            <header class="keep-screen__topbar">
+              <div>
+                <p class="keep-screen__kicker">SYSTEM 72 / NOTE TERMINAL</p>
+                <h2 class="keep-screen__title">Pocket Notes</h2>
+              </div>
+            </header>
+            <div class="keep-screen__viewport keep-screen__viewport--empty">
+              <section class="keep-screen__empty" aria-labelledby="empty-heading">
+                <p class="keep-screen__empty-signal" aria-hidden="true">···</p>
+                <h2 class="keep-screen__empty-title" id="empty-heading">NO NOTES IN MEMORY</h2>
+                <p>The board is awake. Create the first note to begin.</p>
+                <button class="retro-control retro-control--primary" type="button">Create note</button>
+              </section>
+            </div>
+            <nav class="keep-screen__tabs" aria-label="Primary navigation">
+              <a class="retro-control retro-control--quiet keep-screen__tab keep-screen__tab--selected" href="#notes" aria-current="page"><span aria-hidden="true" class="keep-screen__tab-code">01</span><span>Notes</span></a>
+              <a class="retro-control retro-control--quiet keep-screen__tab" href="#reminders"><span aria-hidden="true" class="keep-screen__tab-code">02</span><span>Reminders</span></a>
+              <a class="retro-control retro-control--quiet keep-screen__tab" href="#labels"><span aria-hidden="true" class="keep-screen__tab-code">03</span><span>Labels</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

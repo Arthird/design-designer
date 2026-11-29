@@ -1,8 +1,10 @@
 {
+  "name": "pocket-notes-design-system-tools",
   "private": true,
   "scripts": {
+    "build": "node validate-tokens.js && node generate-css.js",
     "generate": "node generate-css.js",
     "validate": "node validate-tokens.js",
-    "build": "node validate-tokens.js && node generate-css.js"
+    "audit": "node audit-design-system.js"
   }
 }

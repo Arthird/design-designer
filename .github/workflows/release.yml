@@ -41,9 +41,11 @@ jobs:
           node demo/design-system/scripts/validate-tokens.js
           node demo/design-system/scripts/generate-css.js
           git diff --exit-code -- demo/design-system/style.css
+          node demo/design-system/scripts/audit-design-system.js
           node templates/project-template/design-system/scripts/validate-tokens.js
           node templates/project-template/design-system/scripts/generate-css.js
           git diff --exit-code -- templates/project-template/design-system/style.css
+          node templates/project-template/design-system/scripts/audit-design-system.js
 
       - name: Release
         env:

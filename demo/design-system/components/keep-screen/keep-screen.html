@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pocket Notes home</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../retro-control/component.css">
+    <link rel="stylesheet" href="../search-field/component.css">
+    <link rel="stylesheet" href="../note-card/component.css">
+    <link rel="stylesheet" href="./component.css">
+  </head>
+  <body>
+    <main class="preview">
+      <h1 class="preview__header">Pocket Notes: static iOS preview</h1>
+      <div class="preview__canvas">
+        <div class="preview__content">
+          <div class="keep-screen">
+            <div class="keep-screen__scanlines" aria-hidden="true"></div>
+            <header class="keep-screen__topbar">
+              <div>
+                <p class="keep-screen__kicker">SYSTEM 72 / NOTE TERMINAL</p>
+                <h2 class="keep-screen__title">Pocket Notes</h2>
+              </div>
+              <button class="retro-control retro-control--quiet keep-screen__profile" type="button" aria-label="Open account options">
+                <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                  <path d="M7 2h6v2h2v2h2v8h-2v2h-2v2H7v-2H5v-2H3V6h2V4h2V2Zm2 3v6h2V5H9Zm-2 8h6v2H7v-2Z"></path>
+                </svg>
+                <span class="keep-screen__profile-label">ACCOUNT</span>
+              </button>
+            </header>
+
+            <div class="keep-screen__viewport">
+              <section class="keep-screen__capture" aria-labelledby="capture-heading">
+                <h2 class="keep-screen__section-title" id="capture-heading">CAPTURE</h2>
+                <div class="search-field">
+                  <label class="search-field__label" for="keep-search">Find a note</label>
+                  <div class="search-field__control">
+                    <svg class="search-field__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                      <path d="M3 3h9v2h2v7h-2v2H8v-2H6v-2H4V5h2V3Zm11 11h2v2h2v2h-2v-2h-2v-2Z"></path>
+                    </svg>
+                    <input class="search-field__input" id="keep-search" name="notes-query" type="search" placeholder="TYPE TO SEARCH..." aria-describedby="keep-search-help">
+                  </div>
+                  <p class="search-field__help" id="keep-search-help">Search results are not wired in this visual prototype.</p>
+                </div>
+              </section>
+
+              <section class="keep-screen__board" aria-labelledby="notes-heading">
+                <div class="keep-screen__board-heading">
+                  <h2 class="keep-screen__section-title" id="notes-heading">NOTES / PINNED FIRST</h2>
+                  <span class="keep-screen__score" aria-label="3 notes">003</span>
+                </div>
+                <ol class="note-card__gallery keep-screen__notes" aria-label="Your notes">
+                  <li>
+                    <article class="note-card note-card--pinned" aria-labelledby="keep-note-one">
+                      <div class="note-card__rail" aria-hidden="true"></div>
+                      <div class="note-card__status"><span class="note-card__tag">Pinned</span></div>
+                      <div class="note-card__heading">
+                        <h3 class="note-card__title" id="keep-note-one">Home screen idea</h3>
+                        <button class="retro-control retro-control--quiet note-card__pin" type="button" aria-label="Unpin Home screen idea">
+                          <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 2h10v16l-5-3-5 3V2Z"></path></svg>
+                          <span aria-hidden="true">Pin</span>
+                        </button>
+                      </div>
+                      <p class="note-card__body">Keep the capture line close, let the board breathe, and give the old display a second life.</p>
+                      <p class="note-card__meta"><span class="note-card__code">PN-001</span> · 09:14</p>
+                    </article>
+                  </li>
+                  <li>
+                    <article class="note-card" aria-labelledby="keep-note-two">
+                      <div class="note-card__rail" aria-hidden="true"></div>
+                      <div class="note-card__heading">
+                        <h3 class="note-card__title" id="keep-note-two">Ball speed</h3>
+                        <button class="retro-control retro-control--quiet note-card__pin" type="button" aria-label="Pin Ball speed">
+                          <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 2h10v16l-5-3-5 3V2Z"></path></svg>
+                          <span aria-hidden="true">Pin</span>
+                        </button>
+                      </div>
+                      <p class="note-card__body">Pace the pulse. Too fast reads as error; too slow loses the arcade spark.</p>
+                      <p class="note-card__meta"><span class="note-card__code">PN-002</span> · Yesterday</p>
+                    </article>
+                  </li>
+                  <li>
+                    <article class="note-card note-card--selected" aria-labelledby="keep-note-three">
+                      <div class="note-card__rail" aria-hidden="true"></div>
+                      <div class="note-card__status"><span class="note-card__tag">Selected</span></div>
+                      <div class="note-card__heading">
+                        <h3 class="note-card__title" id="keep-note-three">Next round</h3>
+                        <button class="retro-control retro-control--quiet note-card__pin" type="button" aria-label="Pin Next round">
+                          <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 2h10v16l-5-3-5 3V2Z"></path></svg>
+                          <span aria-hidden="true">Pin</span>
+                        </button>
+                      </div>
+                      <ul class="note-card__checklist">
+                        <li>Read the board</li>
+                        <li>Write a note</li>
+                        <li>Keep the streak</li>
+                      </ul>
+                      <p class="note-card__meta"><span class="note-card__code">PN-003</span> · 08:02</p>
+                    </article>
+                  </li>
+                </ol>
+              </section>
+
+              <section class="keep-screen__compose" aria-labelledby="compose-heading">
+                <div>
+                  <p class="keep-screen__kicker">QUICK CAPTURE / STATIC VIEW</p>
+                  <h2 class="keep-screen__compose-title" id="compose-heading">NEW NOTE</h2>
+                </div>
+                <p class="keep-screen__compose-copy">The editor is intentionally not wired. In production this opens a focused note composer.</p>
+                <button class="retro-control retro-control--secondary keep-screen__compose-close" type="button">Close preview</button>
+              </section>
+            </div>
+
+            <button class="keep-screen__fab" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5V3Z"></path>
+              </svg>
+              New note
+            </button>
+
+            <nav class="keep-screen__tabs" aria-label="Primary navigation">
+              <a class="retro-control retro-control--quiet keep-screen__tab keep-screen__tab--selected" href="#notes" aria-current="page"><span aria-hidden="true" class="keep-screen__tab-code">01</span><span>Notes</span></a>
+              <a class="retro-control retro-control--quiet keep-screen__tab" href="#reminders"><span aria-hidden="true" class="keep-screen__tab-code">02</span><span>Reminders</span></a>
+              <a class="retro-control retro-control--quiet keep-screen__tab" href="#labels"><span aria-hidden="true" class="keep-screen__tab-code">03</span><span>Labels</span></a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

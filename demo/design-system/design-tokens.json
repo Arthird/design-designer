@@ -1,159 +1,213 @@
 {
+  "$description": "DTCG 2025.10 token source for the Pocket Notes Pong-era iOS prototype.",
   "color": {
     "$type": "color",
-    "$description": "Semantic color roles for a light web surface.",
-    "text": {
-      "primary": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.102, 0.122, 0.169]
-        },
-        "$description": "Default body and high-emphasis text."
+    "cabinet": {
+      "deep": {
+        "$value": { "colorSpace": "srgb", "components": [0.012, 0.024, 0.016], "hex": "#030604" }
       },
-      "on-accent": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [1, 1, 1]
-        },
-        "$description": "Text/icons placed on the primary accent surface."
+      "surface": {
+        "$value": { "colorSpace": "srgb", "components": [0.027, 0.055, 0.035], "hex": "#070e09" }
       }
     },
     "surface": {
-      "default": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.969, 0.976, 0.992]
-        }
+      "panel": {
+        "$value": { "colorSpace": "srgb", "components": [0.047, 0.102, 0.059], "hex": "#0c1a0f" }
       },
       "raised": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [1, 1, 1]
-        }
+        "$value": { "colorSpace": "srgb", "components": [0.067, 0.141, 0.082], "hex": "#112415" }
+      },
+      "field": {
+        "$value": { "colorSpace": "srgb", "components": [0.035, 0.08, 0.043], "hex": "#09140b" }
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": { "colorSpace": "srgb", "components": [0.894, 1, 0.851], "hex": "#e4ffd9" }
+      },
+      "secondary": {
+        "$value": { "colorSpace": "srgb", "components": [0.722, 0.902, 0.667], "hex": "#b8e6aa" }
+      },
+      "muted": {
+        "$value": { "colorSpace": "srgb", "components": [0.561, 0.745, 0.514], "hex": "#8fbe83" }
+      },
+      "on-accent": {
+        "$value": { "colorSpace": "srgb", "components": [0.063, 0.106, 0.071], "hex": "#101b12" }
       }
     },
     "accent": {
-      "default": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.075, 0.365, 0.925]
-        }
+      "phosphor": {
+        "$value": { "colorSpace": "srgb", "components": [0.659, 1, 0.478], "hex": "#a8ff7a" }
       },
-      "hover": {
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [0.031, 0.282, 0.776]
-        }
+      "amber": {
+        "$value": { "colorSpace": "srgb", "components": [1, 0.82, 0.4], "hex": "#ffd166" }
+      },
+      "danger": {
+        "$value": { "colorSpace": "srgb", "components": [1, 0.459, 0.404], "hex": "#ff7567" }
+      }
+    },
+    "line": {
+      "strong": {
+        "$value": { "colorSpace": "srgb", "components": [0.561, 0.745, 0.514], "hex": "#8fbe83" }
+      },
+      "soft": {
+        "$value": { "colorSpace": "srgb", "components": [0.361, 0.522, 0.333], "hex": "#5c8555" }
       }
     },
     "focus": {
-      "$value": {
-        "colorSpace": "srgb",
-        "components": [0.071, 0.122, 0.169]
-      },
-      "$description": "High-contrast focus ring against light surfaces."
-    }
-  },
-  "space": {
-    "$type": "dimension",
-    "inline": {
-      "md": { "$value": { "value": 0.75, "unit": "rem" } }
-    },
-    "stack": {
-      "sm": { "$value": { "value": 0.5, "unit": "rem" } },
-      "lg": { "$value": { "value": 1.5, "unit": "rem" } }
-    },
-    "page": {
-      "inline": { "$value": { "value": 2, "unit": "rem" } }
-    }
-  },
-  "radius": {
-    "$type": "dimension",
-    "md": { "$value": { "value": 0.625, "unit": "rem" } },
-    "full": { "$value": { "value": 9999, "unit": "px" } }
-  },
-  "size": {
-    "$type": "dimension",
-    "control": {
-      "min-block": { "$value": { "value": 2.75, "unit": "rem" } }
-    }
-  },
-  "border": {
-    "$type": "border",
-    "default": {
-      "$value": {
-        "color": "{color.surface.raised}",
-        "width": { "value": 1, "unit": "px" },
-        "style": "solid"
-      }
-    }
-  },
-  "shadow": {
-    "$type": "shadow",
-    "control": {
-      "$value": {
-        "color": {
-          "colorSpace": "srgb",
-          "components": [0.102, 0.122, 0.169],
-          "alpha": 0.12
-        },
-        "offsetX": { "value": 0, "unit": "px" },
-        "offsetY": { "value": 1, "unit": "px" },
-        "blur": { "value": 2, "unit": "px" },
-        "spread": { "value": 0, "unit": "px" }
-      }
-    }
-  },
-  "motion": {
-    "$type": "transition",
-    "control": {
-      "$value": {
-        "duration": "{motion.duration.fast}",
-        "delay": { "value": 0, "unit": "ms" },
-        "timingFunction": "{motion.easing.standard}"
-      }
-    },
-    "duration": {
-      "$type": "duration",
-      "fast": { "$value": { "value": 140, "unit": "ms" } },
-      "slow": { "$value": { "value": 260, "unit": "ms" } }
-    },
-    "easing": {
-      "$type": "cubicBezier",
-      "standard": { "$value": [0.2, 0, 0, 1] }
+      "$value": { "colorSpace": "srgb", "components": [1, 0.82, 0.4], "hex": "#ffd166" }
     }
   },
   "font": {
     "family": {
       "$type": "fontFamily",
-      "sans": {
-        "$value": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+      "mono": {
+        "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono", "monospace"]
       }
     },
     "weight": {
       "$type": "fontWeight",
       "regular": { "$value": 400 },
-      "semi-bold": { "$value": 600 }
+      "medium": { "$value": 500 },
+      "bold": { "$value": 700 }
     }
   },
-  "typography": {
-    "$type": "typography",
-    "body": {
+  "font-size": {
+    "$type": "dimension",
+    "micro": { "$value": { "value": 11, "unit": "px" } },
+    "small": { "$value": { "value": 12, "unit": "px" } },
+    "body": { "$value": { "value": 16, "unit": "px" } },
+    "title": { "$value": { "value": 20, "unit": "px" } },
+    "display": { "$value": { "value": 26, "unit": "px" } }
+  },
+  "line-height": {
+    "$type": "number",
+    "compact": { "$value": 1.15 },
+    "normal": { "$value": 1.5 }
+  },
+  "letter-spacing": {
+    "$type": "dimension",
+    "label": { "$value": { "value": 1.4, "unit": "px" } },
+    "title": { "$value": { "value": 0.8, "unit": "px" } },
+    "body": { "$value": { "value": 0.15, "unit": "px" } }
+  },
+  "type": {
+    "display": {
+      "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.sans}",
-        "fontSize": { "value": 1, "unit": "rem" },
-        "fontWeight": "{font.weight.regular}",
-        "letterSpacing": { "value": 0, "unit": "px" },
-        "lineHeight": 1.5
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font-size.display}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{letter-spacing.title}",
+        "lineHeight": "{line-height.compact}"
       }
     },
-    "heading": {
+    "title": {
+      "$type": "typography",
       "$value": {
-        "fontFamily": "{font.family.sans}",
-        "fontSize": { "value": 1.5, "unit": "rem" },
-        "fontWeight": "{font.weight.semi-bold}",
-        "letterSpacing": { "value": -0.01, "unit": "rem" },
-        "lineHeight": 1.25
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font-size.title}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{letter-spacing.title}",
+        "lineHeight": "{line-height.compact}"
+      }
+    },
+    "body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font-size.body}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{letter-spacing.body}",
+        "lineHeight": "{line-height.normal}"
+      }
+    },
+    "label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font-size.small}",
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": "{letter-spacing.label}",
+        "lineHeight": "{line-height.compact}"
+      }
+    },
+    "meta": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontSize": "{font-size.micro}",
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": "{letter-spacing.title}",
+        "lineHeight": "{line-height.compact}"
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 12, "unit": "px" } },
+    "4": { "$value": { "value": 16, "unit": "px" } },
+    "6": { "$value": { "value": 24, "unit": "px" } },
+    "8": { "$value": { "value": 32, "unit": "px" } }
+  },
+  "size": {
+    "$type": "dimension",
+    "touch-target": { "$value": { "value": 44, "unit": "px" } },
+    "phone-width": { "$value": { "value": 390, "unit": "px" } },
+    "note-column-min": { "$value": { "value": 136, "unit": "px" } },
+    "icon-sm": { "$value": { "value": 16, "unit": "px" } },
+    "icon-md": { "$value": { "value": 20, "unit": "px" } },
+    "border": { "$value": { "value": 2, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "square": { "$value": { "value": 0, "unit": "px" } },
+    "micro": { "$value": { "value": 2, "unit": "px" } },
+    "control": { "$value": { "value": 4, "unit": "px" } }
+  },
+  "border": {
+    "$type": "border",
+    "soft": {
+      "$value": {
+        "width": { "value": 1, "unit": "px" },
+        "style": "solid",
+        "color": "{color.line.soft}"
+      }
+    },
+    "strong": {
+      "$value": {
+        "width": { "value": 2, "unit": "px" },
+        "style": "solid",
+        "color": "{color.line.strong}"
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "phosphor": {
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.659, 1, 0.478], "alpha": 0.16 },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 0, "unit": "px" },
+        "blur": { "value": 8, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      }
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 100, "unit": "ms" } },
+    "normal": { "$value": { "value": 180, "unit": "ms" } }
+  },
+  "transition": {
+    "$type": "transition",
+    "control": {
+      "$value": {
+        "duration": "{duration.fast}",
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0, 0, 1, 1]
       }
     }
   }

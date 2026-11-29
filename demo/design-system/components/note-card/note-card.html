@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note card states</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../retro-control/component.css">
+    <link rel="stylesheet" href="./component.css">
+  </head>
+  <body>
+    <main class="preview">
+      <h1 class="preview__header">Note card</h1>
+      <div class="preview__canvas">
+        <div class="preview__content">
+          <ol class="note-card__gallery" aria-label="Note card variants">
+            <li>
+              <article class="note-card" aria-labelledby="note-one-title">
+                <div class="note-card__rail" aria-hidden="true"></div>
+                <div class="note-card__heading">
+                  <h2 class="note-card__title" id="note-one-title">Signal from 1972</h2>
+                  <button class="retro-control retro-control--quiet note-card__pin" type="button" aria-label="Pin Signal from 1972">
+                    <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                      <path d="M5 2h10v16l-5-3-5 3V2Z"></path>
+                    </svg>
+                    <span aria-hidden="true">Pin</span>
+                  </button>
+                </div>
+                <p class="note-card__body">Bright pixel, quiet room. Keep the next idea close to the controls.</p>
+                <p class="note-card__meta"><span class="note-card__code">LOG 001</span> · 09:14</p>
+              </article>
+            </li>
+            <li>
+              <article class="note-card note-card--pinned" aria-labelledby="note-two-title">
+                <div class="note-card__rail" aria-hidden="true"></div>
+                <div class="note-card__status"><span class="note-card__tag">Pinned</span></div>
+                <div class="note-card__heading">
+                  <h2 class="note-card__title" id="note-two-title">Launch checklist</h2>
+                  <button class="retro-control retro-control--quiet note-card__pin" type="button" aria-label="Unpin Launch checklist">
+                    <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                      <path d="M5 2h10v16l-5-3-5 3V2Z"></path>
+                    </svg>
+                    <span aria-hidden="true">Unpin</span>
+                  </button>
+                </div>
+                <ul class="note-card__checklist">
+                  <li>Charge the cabinet</li>
+                  <li>Check the score rail</li>
+                  <li>Write the next move</li>
+                </ul>
+                <p class="note-card__meta"><span class="note-card__code">LOG 002</span> · Yesterday</p>
+              </article>
+            </li>
+            <li>
+              <article class="note-card note-card--selected" aria-labelledby="note-three-title">
+                <div class="note-card__rail" aria-hidden="true"></div>
+                <div class="note-card__status"><span class="note-card__tag">Selected</span></div>
+                <div class="note-card__heading">
+                  <h2 class="note-card__title" id="note-three-title">Long observation</h2>
+                  <button class="retro-control retro-control--quiet note-card__pin" type="button" aria-label="Pin Long observation">
+                    <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                      <path d="M5 2h10v16l-5-3-5 3V2Z"></path>
+                    </svg>
+                    <span aria-hidden="true">Pin</span>
+                  </button>
+                </div>
+                <p class="note-card__body">A note can wrap across many lines when the display is narrow. The frame should reveal the shape of the available space, not hide the thought behind a fixed screenshot.</p>
+                <p class="note-card__meta"><span class="note-card__code">LOG 003</span> · 08:02</p>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

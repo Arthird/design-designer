@@ -1,14 +1,23 @@
 # Implementation Plan
 
-## Example order
+## Order
 
-1. **Button** — foundational action component; simple state coverage; useful for validating token and CSS architecture.
-2. **Input** — follows once field tokens, labels, help/error presentation, and focus behavior are approved.
-3. **Select/combobox** — depends on input and platform-specific interaction decisions; requires a real functional implementation outside this visual prototype system.
+1. **Retro control** — establishes semantic controls, interaction states, touch size, and original SVG treatment.
+2. **Search field** — applies input semantics, labels, focus, and terminal-style field chrome.
+3. **Note card** — applies content hierarchy, pinned/static state, metadata, and responsive wrapping.
+4. **Keep screen** — composes controls, search, cards, and iOS-level navigation into the full board.
 
-## Review gates
+## Dependencies
 
-- Confirm an approved component specification before prototyping.
-- Generate CSS after token changes.
-- Audit after the first prototype and before setting `Reviewed`.
-- Keep unavailable runtime behavior as an explicit TODO and functional requirement.
+- Approve the Pong-era visual direction and iOS boundary.
+- Author DTCG tokens and generate CSS deterministically.
+- Approve component specifications before visual implementation.
+- Use the approved custom HTML/CSS/SVG rendering plan.
+- Audit before claiming `Reviewed`.
+
+## Verification gates
+
+- Run token validation and deterministic CSS generation after token changes.
+- Inspect each component example at desktop width, simulated iPhone width, narrow container width, and enlarged text.
+- Confirm no script, fake navigation, data loading, note mutation, or form submission appears.
+- Keep unverifiable native iOS behavior explicit.

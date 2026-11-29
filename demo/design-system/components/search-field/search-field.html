@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Search field states</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="./component.css">
+  </head>
+  <body>
+    <main class="preview">
+      <h1 class="preview__header">Search field</h1>
+      <div class="preview__canvas">
+        <div class="preview__content">
+          <div class="search-field">
+            <label class="search-field__label" for="search-notes">Find a note</label>
+            <div class="search-field__control">
+              <svg class="search-field__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M3 3h9v2h2v7h-2v2H8v-2H6v-2H4V5h2V3Zm11 11h2v2h2v2h-2v-2h-2v-2Z"></path>
+              </svg>
+              <input class="search-field__input" id="search-notes" name="notes-query" type="search" placeholder="TYPE A WORD..." aria-describedby="search-help">
+            </div>
+            <p class="search-field__help" id="search-help">Searches appear here after app wiring is implemented.</p>
+          </div>
+          <div class="search-field search-field--disabled">
+            <label class="search-field__label" for="search-notes-disabled">Find a note: unavailable</label>
+            <div class="search-field__control">
+              <input class="search-field__input" id="search-notes-disabled" type="search" value="NO SIGNAL" disabled aria-describedby="search-disabled-help">
+            </div>
+            <p class="search-field__help" id="search-disabled-help">Search is disabled while the note source is offline.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

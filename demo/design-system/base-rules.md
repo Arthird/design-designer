@@ -1,63 +1,108 @@
-# Demo Project Design Rules
-
-This is a demo project for exercising the skill workflows. Its decisions are examples, not reusable default design rules. It was checked as static HTML/CSS; native interaction and assistive-technology behavior remain production concerns.
+# Pocket Notes Design Rules
 
 ## Project context
 
 | Decision | Status | Value |
 |---|---|---|
-| Target platform | Assumed | Responsive web |
-| Rendering | Confirmed by example | Semantic HTML and CSS |
-| Audience | Assumed | General productivity users |
-| Accessibility target | Project decision | WCAG 2.2 AA for documented web content |
+| Product | Confirmed by request | Google Keep-inspired personal note board |
+| Target platform | Confirmed by request | Native iOS application |
+| Artifact | Confirmed by repository policy | Static HTML/CSS/SVG visual prototype |
+| Visual language | Confirmed by request | Early-1970s arcade and laboratory-computer display; Pong era |
+| Audience | Assumed | General note takers who value fast capture and clear scanning |
+| Accessibility target | Project decision | WCAG 2.2 AA as the web baseline, plus separate native iOS verification |
+| Framework | Open | The static prototype intentionally does not choose SwiftUI or UIKit |
+
+The target platform and visual language are separate. This prototype demonstrates an iOS information architecture and touch behavior using web technology. It does not prove native iOS navigation, gestures, APIs, VoiceOver behavior, or production readiness.
 
 ## Design principles
 
-- Make actions and hierarchy recognizable without decorative noise.
-- Use semantic color roles rather than component-specific color literals.
-- Keep focus visible and interactive targets comfortably sized.
-- Prefer native HTML semantics and platform conventions.
+- Capture first: the compose action and search are always easy to find.
+- Make the screen feel like an old monochrome workstation without shrinking touch targets.
+- Use one coherent era-inspired grammar: square geometry, limited phosphor colors, monospace type, and pixel-grid icons.
+- Preserve note hierarchy through position, labels, and borders rather than relying on color alone.
+- Express decorative nostalgia in static CSS and inline SVG only. It must never replace a semantic control.
 
 ## Visual language
 
-Calm, high-legibility workstation UI. Surfaces are cool neutral, the blue accent is reserved for primary action, and borders/shadows are restrained. Avoid gradients and ornamental illustrations in controls.
+The interface resembles a CRT terminal cabinet crossed with an early arcade display. Deep black-green surfaces carry luminous lime text, amber metadata, and restrained scan-line texture. Borders are visible and pixel-square. The mood is playful and archival, not glossy, skeuomorphic desktop chrome, or generic dark mode.
+
+Avoid neon gradients, glass blur, large rounded cards, photographic textures, game logos, Pong paddles as controls, copyrighted arcade artwork, and fake app behavior.
 
 ## Typography
 
-Use the sans family token with a system fallback. Body text is 1rem/1.5; headings are 1.5rem/1.25 at semibold. Do not set body text below 0.875rem. Preserve user zoom and text scaling.
+Use the system monospace stack for the complete interface. Headings are compact uppercase labels with generous tracking; note titles use the body face at semibold weight. Body copy stays at or above 16 CSS pixels, with line heights that preserve scanning and enlarged-text behavior. Metadata may use 12-13 pixel uppercase text only when contrast remains AA and it is not essential at that size without alternative context.
+
+No external font files are used. Letter spacing must not separate words so much that reading becomes difficult.
 
 ## Color usage
 
-Text primary is near-black on light surfaces. Primary buttons use accent with white labels. Do not use color alone to indicate errors, selection, or required status. The documented primary-text/raised-surface pair must be reviewed with automation, but the ratio alone is not a complete accessibility result.
+Color is organized by semantic role:
 
-Contrast pair: #1a1f2b on #ffffff
-Contrast pair: #ffffff on #135dec
+- near-black base and raised phosphor-green panels;
+- primary text in pale phosphor lime;
+- secondary and muted text in dimmer green with AA contrast;
+- lime accent for selected, primary, and focus-adjacent emphasis;
+- amber for pinned metadata and warning-like status;
+- coral red for destructive or error presentation only.
+
+Decorative scan lines and glows must not lower text contrast. Meaning must survive grayscale and forced-color modes.
+
+Contrast pair: #e4ffd9 on #08100b
+Contrast pair: #b8e6aa on #101b12
+Contrast pair: #11180f on #a8ff7a
+Contrast pair: #ffd166 on #101b12
 
 ## Spacing and layout
 
-Use the dimensions under `space`. Keep inline spacing for sibling controls and stack spacing for vertical rhythm. At narrow widths, let preview content wrap; do not encode a device-specific breakpoint without a project requirement.
+Use the four-pixel token grid, with 8, 12, 16, and 24 pixel gaps for note hierarchy. Keep all actionable iOS-style controls at least 44 by 44 CSS pixels. The simulated phone frame may narrow to the available container, but critical labels and controls should reflow or scroll rather than clip. The bottom navigation must respect simulated safe-area space.
 
-## Borders, radii, and shadows
+The note board uses two compact columns on the simulated iPhone width and one column in a constrained container. Search remains above the board. Pinned notes appear before other notes.
 
-Use the default border for cards and separators. Use `radius.md` for buttons and inputs, `radius.full` only for pill controls. Use the control shadow for raised interactive controls; do not stack decorative shadows.
+## Borders, corners, and surfaces
+
+Use two-pixel strong borders for the device edge and focused regions, one-pixel dividers for internal structure, and square or nearly square corners. Raised surfaces are represented with brighter borders and inset tick marks, not soft shadows. Pixel step markers may decorate section headings and status rails.
 
 ## Iconography
 
-Use simple line icons with a consistent optical size and stroke. Icon-only actions require accessible names. Never use an icon as the only explanation of an unfamiliar action.
+Use original inline SVG icons drawn on a 16- or 20-pixel grid. Set `shape-rendering="crispEdges"` where appropriate. Icons are decorative when placed inside a labeled native control or informative when they carry status that also has text. Never use an icon as the only explanation of a destructive or unfamiliar action. Do not copy Apple, Google, Pong, or arcade assets.
+
+## Motion
+
+Motion should feel like a terminal state change: short, functional, and linear or stepped. Hover and active feedback may use border or fill changes. Respect `prefers-reduced-motion` and never make essential content appear only through animation. Real scrolling, text entry, navigation, pinning, filtering, and note persistence remain production behavior.
 
 ## Responsive behavior
 
-Primary action remains visible and reachable. Allow labels and help text to wrap rather than truncating essential meaning. Interactive target size must remain usable when text size increases.
+- Simulated screen: maximum width 390 CSS pixels within the preview container.
+- Note grid: two columns when the device width has enough room; one column below a 320-pixel container threshold.
+- Long notes: wrap, expand vertically, and remain readable; never truncate the only copy of essential content without a documented purpose.
+- Enlarged text: controls and cards grow rather than clipping fixed-height text.
+- Preview frame: resizable in both axes, with overflow accessible through scrolling.
+
+## iOS conventions
+
+- Present a clear top-level title, search, and bottom-level view navigation.
+- Keep primary and destructive actions semantically separate.
+- Simulate safe-area spacing at top and bottom without claiming real `safe-area-inset-*` behavior in the demo.
+- Use visible labels alongside navigation icons.
+- Preserve 44-pixel touch targets and touch-first feedback. Hover remains optional.
+- Mark navigation, search filtering, note creation, pinning, menus, and note persistence as unimplemented production behavior.
 
 ## Accessibility requirements
 
-- Preserve native semantics; add ARIA only when needed and correct.
-- Keyboard focus must be visible on every interactive control.
-- Labels and instructions must be programmatically exposed.
-- Text and meaningful non-text indicators must meet applicable WCAG contrast thresholds.
-- Motion must respect reduced-motion preferences where motion is meaningful.
-- Static prototypes do not prove keyboard, screen-reader, or runtime accessibility.
+- Use native buttons, labels, inputs, lists, articles, and headings.
+- Every control has a programmatic name and visible `:focus-visible` treatment.
+- Text and meaningful graphical boundaries meet applicable WCAG contrast thresholds.
+- Color is not the only signal for pinned, selected, error, or active state.
+- Search instructions are persistent text, not placeholder-only guidance.
+- Note content remains in document order and reading order when the visual grid changes.
+- Decorative SVG is hidden from assistive technology; informative SVG has a title or adjacent equivalent text.
+- Avoid motion-sensitive scan-line animation. Text stays selectable and zoomable.
+- Static HTML cannot verify keyboard traversal, VoiceOver, Dynamic Type, native gestures, or native accessibility APIs. Those require separate manual and device testing.
 
 ## Component principles
 
-Components consume semantic tokens, keep local exceptions in `exceptions.md`, and represent only visual behavior in HTML/CSS. Document JavaScript/application behavior as a requirement and leave it unimplemented.
+Each component owns a BEM block and scoped CSS. Durable variants use modifiers; CSS-native interaction states use pseudo-classes; application-controlled states use explicit static context only when needed. Shared preview, page, and demonstration styles live in the deterministic generator template. Tokens are the only shared source for visual roles.
+
+## Boundaries
+
+This demo does not implement application JavaScript, real data, storage, note editing, search results, pin mutations, menus, navigation, form submission, or native iOS integration. A visual interaction is not evidence that production behavior exists.

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Retro control states</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="./component.css">
+  </head>
+  <body>
+    <main class="preview">
+      <h1 class="preview__header">Retro control</h1>
+      <div class="preview__canvas">
+        <div class="preview__content">
+          <div class="retro-control__gallery" aria-label="Control variants">
+            <button class="retro-control retro-control--primary" type="button">
+              <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M8 3h4v5h5v4h-5v5H8v-5H3V8h5V3Z"></path>
+              </svg>
+              New note
+            </button>
+            <button class="retro-control retro-control--secondary" type="button">
+              <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M5 2h10v16l-5-3-5 3V2Z"></path>
+              </svg>
+              Pin note
+            </button>
+            <button class="retro-control retro-control--danger" type="button">
+              <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M4 5h12v2H4V5Zm2 3h8v10H6V8Zm2 2v6h2v-6H8Z"></path>
+              </svg>
+              Delete note
+            </button>
+            <a class="retro-control retro-control--quiet retro-control--selected" href="#notes" aria-current="page">
+              <svg class="retro-control__icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <path d="M3 3h6v6H3V3Zm8 0h6v6h-6V3ZM3 11h6v6H3v-6Zm8 0h6v6h-6v-6Z"></path>
+              </svg>
+              Notes
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
