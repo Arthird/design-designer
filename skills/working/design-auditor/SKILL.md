@@ -122,7 +122,7 @@ If the project supplies a token validator, generator, contrast helper, or audit 
 - an unavailable or failed execution is unverified or a tooling issue, never automatic compliance;
 - a script cannot judge design intent, context, visual coherence, or runtime interaction.
 
-The demo-only audit helper is `demo/design-system/scripts/audit-design-system.js` in the source repository. It exists to inspect the demo's static artifacts and demonstrate mechanical evidence; it is deliberately not part of `templates/project-template/design-system/scripts/` and is not required for expert auditing. Never make the audit dependent on that optional code.
+The project starter includes a generic static audit helper at `design-system/scripts/audit-design-system.js`. The demo may provide a more specialized helper for its own artifacts. Either helper gathers mechanical evidence only; neither is required for expert auditing or an accessibility certification. Never make the full audit dependent on the optional code.
 
 ## Finding classification
 

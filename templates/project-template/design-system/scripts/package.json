@@ -3,6 +3,7 @@
   "scripts": {
     "generate": "node generate-css.js",
     "validate": "node validate-tokens.js",
-    "build": "node validate-tokens.js && node generate-css.js"
+    "build": "node validate-tokens.js && node generate-css.js",
+    "audit": "node audit-design-system.js"
   }
 }

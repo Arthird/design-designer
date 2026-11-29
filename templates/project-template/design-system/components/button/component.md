@@ -2,7 +2,7 @@
 
 ## Overview
 
-Purpose: trigger an explicit user action. This is a static web visual prototype specification, not a functional application component or production-ready implementation.
+Purpose: trigger an explicit user action. This neutral example demonstrates the starter contract and should be replaced or extended after project discovery. It is a static web visual prototype specification, not a functional application component or production-ready implementation.
 
 ## Design specification
 
