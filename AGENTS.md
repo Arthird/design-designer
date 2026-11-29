@@ -51,7 +51,7 @@ respond to users in their language.
 ## Preserve artifact ownership
 
 - `design-designer` owns discovery, decisions, review gates, coordination, and
-  project history.
+  project coordination.
 - `ui-type-discovery` owns renderer research and the rendering registry/plan.
 - `design-coder` owns static prototype examples, component CSS, and the
   rendering report.
@@ -72,9 +72,6 @@ respond to users in their language.
   `Reviewed`.
 - Keep component statuses consistent with evidence. A completed visual
   prototype is not a production implementation.
-- Update `design-system/changelog.md` for meaningful project-level design
-  changes. Do not add a repository-root changelog; Git tags and release notes
-  are package history.
 
 ## Release and verification rules
 

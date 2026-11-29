@@ -12,7 +12,6 @@ design-system/
 ├── components.md
 ├── exceptions.md
 ├── implementation-plan.md
-├── changelog.md
 ├── components/<component-name>/
 │   ├── component.md
 │   ├── component.css
@@ -98,7 +97,3 @@ Keep the actual target platform separate from the visual language. A web prototy
 Use `ui-type-discovery` when a specialized visual language requires a renderer decision, a search is explicitly requested, or no current approved plan covers the components. Reuse an approved plan whose language, target, exact versions, dependencies, component coverage, and evidence still apply. Do not create a rendering subsystem for ordinary semantic HTML/CSS work.
 
 For each component, prefer an approved suitable HTML/CSS library component, then justified inline SVG for a static visual gap, then custom semantic HTML/CSS. Keep text as HTML, keep controls as native elements, and embed useful SVG in the HTML document. Do not substitute a drawn interface for a real interactive control or use a runtime-dependent library without an explicit policy decision.
-
-## Project changelog
-
-Maintain `design-system/changelog.md` in reverse chronological order with date, affected areas, summary, and reason. Record meaningful changes to rules, tokens, component states, exceptions, architecture, and validation. Do not add a root repository changelog; package history belongs to Git and release metadata.

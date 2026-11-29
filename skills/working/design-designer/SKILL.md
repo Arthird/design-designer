@@ -1,6 +1,6 @@
 ---
 name: design-designer
-description: Orchestrate project-specific design-system creation, extension, documentation, tokens, component specifications, platform-aware static HTML/CSS/SVG prototypes, audits, exceptions, progress, and changelog. Use for end-to-end design-system work across web, mobile, desktop, or mixed platforms; not for production application implementation.
+description: Orchestrate project-specific design-system creation, extension, documentation, tokens, component specifications, platform-aware static HTML/CSS/SVG prototypes, audits, exceptions, and progress. Use for end-to-end design-system work across web, mobile, desktop, or mixed platforms; not for production application implementation.
 metadata:
   short-description: Orchestrate project design systems
 ---
@@ -111,10 +111,6 @@ Update the component registry only after examples and documentation agree. After
 
 Invoke `$design-auditor` after token creation, initial component specifications, prototyping, and before final review. Require expert analysis in addition to operational token checks. Separate confirmed violations, potential issues, recommendations, and unverifiable behavior. Do not mark a component `Reviewed` while a significant unresolved issue remains.
 
-### Phase 11: maintain project history
-
-Create or update `design-system/changelog.md` for project-level changes to rules, tokens, components, states, exceptions, generated CSS architecture, and validation. Include date, affected files or areas, summary, and reason. Do not add a repository-root changelog; Git history is package history.
-
 ## Conflict and incompleteness rules
 
 - Normative specifications outrank design recommendations and platform guidelines.
@@ -124,4 +120,4 @@ Create or update `design-system/changelog.md` for project-level changes to rules
 
 ## Completion criteria
 
-Before declaring a system reviewed, verify approved rules; standard-conformant tokens; deterministic fresh CSS; aligned component specs and examples; approved BEM and semantic conventions; an approved rendering decision when specialized rendering was required; no JavaScript in visual prototypes; recorded exceptions and risks; an audit separating confirmed issues from unknowns; accurate registry state; and meaningful project changelog history.
+Before declaring a system reviewed, verify approved rules; standard-conformant tokens; deterministic fresh CSS; aligned component specs and examples; approved BEM and semantic conventions; an approved rendering decision when specialized rendering was required; no JavaScript in visual prototypes; recorded exceptions and risks; an audit separating confirmed issues from unknowns; and accurate registry state.

@@ -129,7 +129,7 @@ The Skills CLI records the requested release ref and resolved commit in `skills-
 - **Minor:** compatible new skills, capabilities, or rules.
 - **Major:** renamed/moved skills, removed dependencies, incompatible workflow or output contracts, or an architecture change.
 
-Update every affected dependency table and the documentation together before tagging a release. Published tags and release notes are the package history; there is no root changelog.
+Update every affected dependency table and the documentation together before tagging a release. Git tags and GitHub Releases record package history.
 
 ## Supported environment
 
@@ -147,4 +147,4 @@ Update every affected dependency table and the documentation together before tag
 4. Install the complete set from the candidate tag and verify recorded-ref update behavior separately from release switching.
 5. Extract the template from the same candidate release into a new directory and verify its project structure.
 6. Update documentation and dependency declarations before tagging.
-7. Tag the release; do not create a root changelog.
+7. Tag the release and publish GitHub Release notes.

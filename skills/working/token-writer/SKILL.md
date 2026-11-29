@@ -55,7 +55,7 @@ node design-system/scripts/generate-css.js
 ```
 
 If the project lacks these operational tools, use the tool copies from the ecosystem's project template. Do not substitute LLM-authored CSS for generated output.
-9. Inspect generated CSS and component usage for broken custom-property names or missing mappings. Update the project-level `design-system/changelog.md` for meaningful public token changes.
+9. Inspect generated CSS and component usage for broken custom-property names or missing mappings.
 10. Hand off to `$design-auditor` or recommend it to the user after substantial token changes.
 
 ## Token decisions
