@@ -84,14 +84,28 @@ body {
 }
 
 .preview__canvas {
-  align-items: start;
   background: var(--color-surface-raised);
   border: var(--border-default);
   border-radius: var(--radius-md);
+  block-size: 20rem;
+  container-name: preview;
+  container-type: inline-size;
+  inline-size: min(100%, 48rem);
+  max-inline-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  resize: both;
+}
+
+.preview__content {
+  align-items: start;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-inline-md);
-  padding: var(--space-stack-lg);
+  min-block-size: 100%;
+  min-inline-size: 0;
+  padding: min(var(--space-stack-lg), 12.5%);
 }
 
 @media (forced-colors: active) {

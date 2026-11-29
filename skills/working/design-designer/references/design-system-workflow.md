@@ -60,6 +60,8 @@ Mark each material decision `Confirmed`, `Assumed`, or `Open`. Do not silently t
 5. **Rendering decision:** a specialized visual language has a current approved plan with verified sources, versions, licenses, runtime policy, component coverage, and limitations; otherwise the project records an approved custom HTML/CSS/inline SVG fallback. The plan precedes `design-coder`, and the rendering report follows implementation.
 6. **Review:** `design-auditor` provides expert findings after tokens, specs, the rendering decision where applicable, and prototypes; unresolved confirmed violations prevent `Reviewed`.
 
+Every static web example uses the shared `main.preview > h1.preview__header + div.preview__canvas > div.preview__content` shell. The canvas is the resizable layout container; content, library markup, and inline SVG stay inside `preview__content`. Resize must change layout dimensions rather than scale content with transforms. Readable overflow remains scrollable, project CSS sets no practical lower size limit, and the `preview` container context supports `@container` response. `@media` still follows the browser window. Native CSS resize is a developer-only pointer mechanism and is not claimed to be keyboard-operable.
+
 Accepted risk is recorded with scope and impact. User approval does not convert an accessibility failure into compliance.
 
 ## Registry values

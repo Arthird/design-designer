@@ -84,6 +84,8 @@ With a platform-specific static control that has no suitable library component, 
 
 Confirm that no custom JavaScript, fake form submission, fake navigation, data loading, or application state appears. Confirm that framework-specific React/Vue/Angular code is not used as the default renderer, and that a third-party dependency is not added without explicit approval and recorded source, version, license, runtime, and limitation.
 
+For every generated component, variant/state, full-screen, or platform-inspired example, confirm the shared `main.preview > h1.preview__header + div.preview__canvas > div.preview__content` shell. In a browser, resize the canvas horizontally, vertically, and diagonally. Confirm that its layout dimensions change, content wraps or reflows rather than being scaled by CSS transform, and overflow remains reachable through scrolling. Reduce the frame below `1rem` in each dimension and confirm that project CSS does not impose a larger effective minimum. Confirm that responsive padding shrinks with a narrow frame. Verify `@container preview` behavior inside the canvas, while checking `@media` by changing the browser window. Repeat with custom HTML/CSS, an approved CSS-only library, and inline SVG. Disable the `resize` declaration in browser developer tools and confirm that the content remains readable and scrollable. Confirm that no script, event attribute, saved size, or application state was added.
+
 ### Direct token-writer invocation
 
 Request a muted text token whose proposed color fails contrast. Confirm that the skill consults applicable knowledge, explains the risk, asks for an intentional decision, records the approved exception or changes the value, and regenerates CSS deterministically.
@@ -117,4 +119,5 @@ Arbitrary prose matching is not the acceptance target. Retain observable evidenc
 - files created or changed in the disposable project;
 - visible source of each knowledge dependency used;
 - actual validator/generator commands and their output;
+- preview resize directions, tested dimensions, overflow result, renderer variants, and whether `resize` fallback remained usable;
 - unresolved manual checks and accepted risks.

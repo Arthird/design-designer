@@ -213,6 +213,8 @@ node design-system/scripts/generate-css.js
 
 `style.css` is deterministic generated output and must not be hand-edited. Shared base styles belong in `scripts/style-template.css`. These are operational project tools, not automated testing infrastructure.
 
+Static web examples use the shared resizable preview shell `main.preview > h1.preview__header + div.preview__canvas > div.preview__content`. The canvas changes actual layout dimensions and scrolls overflowing content instead of scaling it with transforms. It has no project-defined practical minimum size, so drag the native handle for width, height, or both axes. Use `@container preview` for frame-responsive rules; `@media` rules still depend on the browser window. The native resize handle is for developer inspection by pointer, not a claimed keyboard-accessible product control. Keep component, library, and inline SVG content inside `preview__content` so every renderer shares the same frame behavior.
+
 Projects that use a specialized visual language may add `design-system/rendering/library-registry.md`, `rendering-plan.md`, and `rendering-report.md`. Starter documents are under `templates/project-template/design-system/rendering-templates/`; create the target directory only when the project actually needs a rendering decision. Ordinary HTML/CSS projects do not require an empty rendering subsystem.
 
 ## Accessibility scope

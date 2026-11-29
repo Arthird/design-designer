@@ -1,5 +1,12 @@
 # Design-System Changelog
 
+## 2026-11-29 — resizable preview frames
+
+- **Changed:** `scripts/style-template.css`, generated `style.css`, `components/button/*.html`
+- **Summary:** Added the shared `preview__canvas` and `preview__content` shell with two-axis pointer resize, scrolling overflow, responsive padding, zero minimum dimensions, and a `preview` container context.
+- **Reason:** Let developers inspect component and screen examples at arbitrary available sizes without transforms, JavaScript, or application state.
+- **Limitation:** Native resize is a developer-only pointer affordance. `@media` rules still follow the browser window, and keyboard access to resizing is not provided.
+
 ## 2026-11-25 — 0.1.0
 
 - **Changed:** `base-rules.md`, `design-tokens.json`, generated `style.css`, `components/button/`

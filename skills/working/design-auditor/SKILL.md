@@ -94,6 +94,8 @@ When a specialized visual language or an approved renderer is in scope, compare 
 - no JavaScript, application behavior, data loading, fake submission, or fake navigation was added;
 - no runtime-dependent Web Components library was enabled without an explicit approved exception to the JavaScript policy.
 
+For static web examples, verify the shared `main.preview > h1.preview__header + div.preview__canvas > div.preview__content` shell. The canvas must resize real layout dimensions, expose overflowing content through scrolling, and avoid project-defined minimum sizes that turn tiny previews into unusable states. Component, library, and inline SVG markup belongs inside `preview__content`; no component-specific resize wrapper or transform-based scaling is acceptable. Frame-responsive rules should target `@container preview`, while `@media` viewport behavior remains a separate check. Native CSS resize is a developer-only pointer affordance; report keyboard access as unavailable rather than assuming ARIA or script makes it compliant.
+
 Separate visual resemblance from native behavior. A web prototype styled as Windows, macOS, iOS, Android, a console dashboard, or another platform remains a web prototype unless the actual target and implementation prove native behavior. Classify behavior that cannot be verified from static artifacts as `Unverifiable` or `Potential issue`.
 
 ### 6. Evaluate accessibility and platform behavior

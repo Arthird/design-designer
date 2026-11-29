@@ -57,13 +57,15 @@ Ask only for a missing target component, approved design direction, platform con
 8. Use inline SVG only for static visual gaps that do not have a suitable semantic HTML/CSS implementation. Keep SVGs in the HTML document rather than separate assets unless a concrete need exists. Use `viewBox`, logical `<g>` groups, reusable primitives where justified, readable shapes, and `<title>` plus `<desc>` for informative graphics. Add `aria-hidden="true"` and `focusable="false"` to purely decorative SVG.
 9. Keep all interactive controls as real HTML elements. A styled `<button>`, `<a href>`, `<input>`, `<select>`, `<textarea>`, or labeled native control must not become a drawn SVG interface. SVG may decorate an HTML control, not replace its semantics, focus, or name.
 10. Style in the component's `component.css` using generated custom properties for shared roles. Scope library overrides and local exceptions to the component. Do not add a parallel global token source or hand-maintain shared CSS outside the generator's style template.
-11. Classify and implement every state. Use native selectors and pseudo-classes for CSS-reproducible states; use fixed modifiers/static examples for states CSS cannot reach; document functional behavior as unimplemented.
-12. Consult `web-accessibility` for semantic names, labels, focus, keyboard expectations, contrast implications, SVG exposure, and dynamic state requirements. If behavior needs JavaScript, document it and add an actionable TODO. Never add script or simulated application behavior.
-13. For a confirmed native target, consult only the matching Apple or Material knowledge skill and document any platform-specific expectation that cannot be verified in a static prototype. A visual-language resemblance alone is not a native target.
-14. Update `component.md` state coverage if implementation decisions correct a classification. Record the chosen renderer and constraints in its optional `Visual rendering` section when specialized.
-15. Write `design-system/rendering/rendering-report.md` when an approved plan or specialized renderer was used. Record the selected renderer, library/source, version, SVG use, simplifications, dependencies, visual limitations, and unverified behavior.
-16. Update `components.md` only after the files, state coverage, rendering report, and caveats agree.
-17. Hand off to `$design-auditor` after completion or recommend it to the user. Fix material prototype defects before `Completed`; use `Reviewed` only when an audit is complete and significant issues are resolved or explicitly recorded.
+11. Place every component, variant, state, full-screen, or platform-inspired example inside the shared resizable preview shell: `main.preview > h1.preview__header + div.preview__canvas > div.preview__content`. Keep the component, library markup, and inline SVG inside `preview__content`; do not create a component-specific resize wrapper.
+12. Treat the preview as a resizable container, not a browser viewport or screenshot. The shared CSS provides pointer resize in both axes, overflow scrolling, zero minimum dimensions, responsive padding, and the `preview` container context. Use `@container preview (...)` for frame-responsive behavior. `@media` queries depend on the browser window. Never scale preview content with CSS transforms to imitate resize.
+13. Classify and implement every state. Use native selectors and pseudo-classes for CSS-reproducible states; use fixed modifiers/static examples for states CSS cannot reach; document functional behavior as unimplemented.
+14. Consult `web-accessibility` for semantic names, labels, focus, keyboard expectations, contrast implications, SVG exposure, and dynamic state requirements. If behavior needs JavaScript, document it and add an actionable TODO. Never add script or simulated application behavior. The native preview resize handle is a developer-only pointer tool, not a keyboard-operable product control; do not add a fake role or claim accessible resizing.
+15. For a confirmed native target, consult only the matching Apple or Material knowledge skill and document any platform-specific expectation that cannot be verified in a static prototype. A visual-language resemblance alone is not a native target.
+16. Update `component.md` state coverage if implementation decisions correct a classification. Record the chosen renderer and constraints in its optional `Visual rendering` section when specialized.
+17. Write `design-system/rendering/rendering-report.md` when an approved plan or specialized renderer was used. Record the selected renderer, library/source, version, SVG use, simplifications, dependencies, visual limitations, and unverified behavior.
+18. Update `components.md` only after the files, state coverage, rendering report, and caveats agree.
+19. Hand off to `$design-auditor` after completion or recommend it to the user. Fix material prototype defects before `Completed`; use `Reviewed` only when an audit is complete and significant issues are resolved or explicitly recorded.
 
 ## Rendering priorities
 
@@ -102,7 +104,7 @@ design-system/
     └── <component-name>[-state].html # one base and needed static states
 ```
 
-Each HTML example links `../../style.css` and `./component.css`, plus an approved pinned library stylesheet or module when the plan requires it. Use the component block for local scope; avoid element-wide rules, IDs for styling, sibling-component selectors, deep descendant chains, and unrelated global overrides. Shared structural CSS belongs in the generator's template mechanism, not in a component file. Library CSS must not leak uncontrolled global changes into other components.
+Each HTML example links `../../style.css` and `./component.css`, plus an approved pinned library stylesheet or module when the plan requires it. Every example uses the shared `preview`, `preview__canvas`, and `preview__content` wrapper contract. Use the component block for local scope; avoid element-wide rules, IDs for styling, sibling-component selectors, deep descendant chains, and unrelated global overrides. Shared structural and preview-frame CSS belongs in the generator's template mechanism, not in a component file. Library CSS must not leak uncontrolled global changes into other components.
 
 ## Output contract
 
