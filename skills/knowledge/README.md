@@ -6,7 +6,7 @@ These installable knowledge skills provide domain rules and decision criteria:
 
 <context ref="file:///home/tema/projects/skills/design-designer/README.md#L7:9">
 <!-- VERSION:START -->
-**Current version:** v3.0.0
+**Current version:** v3.0.1
 <!-- VERSION:END -->
 
 </context>
@@ -22,7 +22,7 @@ These installable knowledge skills provide domain rules and decision criteria:
 Install all knowledge skills as a group:
 
 ```bash
-npx skills@latest add Arthird/design-designer@v3.0.0 --skill ux-design-intelligence --skill design-tokens-standard --skill web-accessibility --skill web-ui-foundations --skill bem-components --skill apple-platform-guidance --skill material-platform-guidance
+npx skills@latest add Arthird/design-designer@v3.0.1 --skill ux-design-intelligence --skill design-tokens-standard --skill web-accessibility --skill web-ui-foundations --skill bem-components --skill apple-platform-guidance --skill material-platform-guidance
 ```
 
 Knowledge skills do not execute project workflows by themselves.
